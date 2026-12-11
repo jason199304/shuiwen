@@ -1,0 +1,22 @@
+# 应用与数据源配置（centos-2026 / Docker MySQL 8.0.29）
+spring:
+  application:
+    name: shuiwen
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.222.99:3306/shuiwen?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8&useUnicode=true
+    username: root
+    password: 123
+  task:
+    scheduling:
+      pool:
+        size: 2
+      thread-name-prefix: scheduled-
+
+# 定时任务开关与周期
+shuiwen:
+  schedule:
+    user-sync:
+      enabled: true
+      # 每 30 秒执行一次
+      cron: "0/30 * * * * ?"
